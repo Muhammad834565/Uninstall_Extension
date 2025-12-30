@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSearchAI - Extension Removed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .status.processing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>👋 SafeSearchAI Removed</h1>
+        <p>We're sorry to see you go. Thank you for using SafeSearchAI to keep your online experience safe.</p>
+        <div id="status" class="status processing">
+            <span class="spinner"></span>
+            <span id="statusText">Updating status...</span>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import Firebase modules from CDN
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, doc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDPD_Nl6Nqpx8_ahr9EIjqSo04KNvgWcik",
+            authDomain: "aiextension-a2b0b.firebaseapp.com",
+            databaseURL: "https://aiextension-a2b0b-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "aiextension-a2b0b",
+            storageBucket: "aiextension-a2b0b.firebasestorage.app",
+            messagingSenderId: "727734886942",
+            appId: "1:727734886942:web:305cb34822ee844feb840f",
+            measurementId: "G-PWFR2SHSB7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        async function updateUninstallStatus() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const childId = urlParams.get('id');
+            const statusDiv = document.getElementById('status');
+            const statusText = document.getElementById('statusText');
+
+            if (!childId) {
+                statusDiv.className = 'status error';
+                statusText.textContent = 'Error: No user ID found in URL.';
+                return;
+            }
+
+            try {
+                const statusRef = doc(db, 'safesearchai', childId);
+
+                // Update status to removed
+                await setDoc(statusRef, {
+                    status: 'removed',
+                    lastActive: new Date().toISOString(),
+                    uninstalledAt: new Date().toISOString()
+                }, { merge: true });
+
+                statusDiv.className = 'status success';
+                statusText.textContent = '✓ Status updated successfully. You can close this tab.';
+
+                console.log('Status updated to removed for child:', childId);
+            } catch (error) {
+                console.error('Error updating status:', error);
+                statusDiv.className = 'status error';
+                statusText.textContent = `Error: ${error.message}. Please contact support.`;
+            }
+        }
+
+        // Run on page load
+        updateUninstallStatus();
+    </script>
+</body>
+
+</html>
